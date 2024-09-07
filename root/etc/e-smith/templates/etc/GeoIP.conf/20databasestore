@@ -1,0 +1,9 @@
+# The remaining settings are OPTIONAL.
+
+# The directory to store the database files. Defaults to /usr/share/GeoIP
+# DatabaseDirectory /usr/share/GeoIP
+{
+ my $DatabaseDirectory = $geoip{DatabaseDirectory} || '/usr/share/GeoIP';
+ $OUT ="DatabaseDirectory $DatabaseDirectory";
+
+}
