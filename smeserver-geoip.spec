@@ -1,6 +1,6 @@
 %define name smeserver-geoip
 %define version 1.2
-%define release 20
+%define release 21
 
 Summary: SME Server geoip plugin
 Name: %{name}
@@ -46,6 +46,9 @@ SIGNAL EVENT: signal-event email-update
 #----------------------------------------------------
 
 %changelog
+* Wed Nov 19 2025 Vasarhelyi Zsolt <zsoltv@koozali.org> 1.2-21.sme
+- fix MULTIPLE_RPM_OWNERS [SME: 11675]
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.2-20.sme
 - Fix e-smith references in smeserver-geoip [SME: 12732]
 

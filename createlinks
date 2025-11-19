@@ -51,8 +51,6 @@ event_link("smeserver-geopip-download-action", 'smeserver-geoip-update', "10");
 foreach (qw(
         /var/service/qpsmtpd/config/badcountries
         /etc/GeoIP.conf
-        /etc/crontab
-	/var/service/qpsmtpd/config/peers/0
         ))
 
 {
@@ -63,6 +61,7 @@ foreach (qw(
         email-update
         ));
 }
+templates2events("/var/service/qpsmtpd/config/peers/0", qw(post-upgrade));
 
 event_services('smeserver-geoip-update', 'qpsmtpd' => 'restart',  'sqpsmtpd' => 'restart') ;
 
