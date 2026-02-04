@@ -1,6 +1,6 @@
 %define name smeserver-geoip
 %define version 1.2
-%define release 21
+%define release 22
 
 Summary: SME Server geoip plugin
 Name: %{name}
@@ -9,21 +9,23 @@ Release: %{release}%{?dist}
 License: GPL
 Group: Email
 Source: %{name}-%{version}.tar.xz
-Packager: Doug Kruhm <dakruhm@daknetworks.net>
-BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
+BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 Requires: perl-GeoIP2
 Requires: libmaxminddb >= 1.1.1
 Requires: libmaxminddb-devel >= 1.1.1
 Requires: geoipupdate
-Requires: geolite2-country
+Requires: geolite2-countryll
+
 Requires: geolite2-city
+Requires: e-smith-base, e-smith-release >= 11
+
 # for legacy
 Requires: perl-Geo-IP
 Requires: GeoIP >= 1.6.5
 #
 Provides: smeserver-geoip2 = %{version}-%{release}
-PRovides: smeserver-geoip-legacy = %{version}-%{release}
+Provides: smeserver-geoip-legacy = %{version}-%{release}
 BuildRequires: smeserver-devtools >= 1.13.1-03
 
 %description
@@ -32,20 +34,12 @@ The GEOIP plugin lets us know which country our mail server is receiving mail fr
 CHANGE THE CONFIG DB: config setprop qpsmtpd BadCountries <countrycode> (i.e. config setprop qpsmtpd BadCountries BR)
 SIGNAL EVENT: signal-event email-update
 
-#----------------------------------------------------
-#%package        -n smeserver-geoip-legacy
-#Summary:        SME Server geoip plugin v1
-#Group:          Email
-#Requires: 	perl-Geo-IP
-#Requires: 	GeoIP >= 1.6.5
-#Requires: 	smeserver-geoip = %{version}-%{release}
-#BuildRequires: 	e-smith-devtools >= 1.13.1-03
-#%description    -n smeserver-geoip-legacy
-#Package to use the legacy plugin. DB are not updated since 2018
-#The GEOIP plugin lets us know which country our mail server is receiving mail from. If we're receiving too much spam from a particular country, this will help track it down and then use that info to reject connections from that country. This ends up taking the load off our servers.
-#----------------------------------------------------
-
 %changelog
+* Wed Feb 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.2-22.sme
+- Fix provides typo
+- Add requires v11
+- tidied with rpmlint
+
 * Wed Nov 19 2025 Vasarhelyi Zsolt <zsoltv@koozali.org> 1.2-21.sme
 - fix MULTIPLE_RPM_OWNERS [SME: 11675]
 
@@ -130,13 +124,13 @@ SIGNAL EVENT: signal-event email-update
 - Add ability to whitelist an IP [SME:8981]
 
 * Tue Sep 22 2015 stephane de Labrusse <stephdl@de-labrusse.fr> 1.1.2-4
-- the event geoip-update download the geoip database 
-- added smeserver-geoip-1.1.2.geoip-update-event.patch 
+- the event geoip-update download the geoip database
+- added smeserver-geoip-1.1.2.geoip-update-event.patch
 
 * Sun Jun 14 2015 stephane de Labrusse <stephdl@de-labrusse.fr> 1.1.2-2
 - added createlinks
 - added actions and crontab to download geoip database
- 
+
 * Mon Sep 03 2012 Doug Kruhm <dakruhm@daknetworks.net> 1.0.5
 - defining $country to reduce noise if not found [SME: 5011]
 - fixed misspelling in response if country is blocked [SME: 7058]
@@ -150,7 +144,7 @@ SIGNAL EVENT: signal-event email-update
 
 * Fri May 01 2009 Doug Kruhm <dakruhm@daknetworks.net> 1.0.0-02
 - db defaults migrated from SPEC file to rpm files [SME: 5193]
-- removed %post and %postun macros [SME: 5194]
+- removed post and postun macros [SME: 5194]
 - added Requires perl-Geo-IP [SME: 1866]
 - added e-smith-devtools as a requirement [SME: 1866]
 
@@ -161,7 +155,8 @@ SIGNAL EVENT: signal-event email-update
 
 
 %prep
-%setup
+
+%setup -q
 rm -rf root/var/
 # commented for legacy
 #mkdir -p root/etc/e-smith/events/smeserver-geoip-legacy
@@ -180,10 +175,6 @@ rm -f %{name}-%{version}-filelist
 cat %{name}-%{version}-filelist \
 |grep -v 'etc/e-smith/events/smeserver-geoip-legacy' \
 > %{name}-%{version}-filelist-base
-#cat %{name}-%{version}-filelist \
-#|grep 'etc/e-smith/events/smeserver-geoip-legacy' \
-#> %{name}-%{version}-filelist-legacy
-
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -194,11 +185,4 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{name}-%{version}-filelist-base
 %defattr(-,root,root)
-
-
-
-#%files -n smeserver-geoip-legacy -f %{name}-%{version}-filelist-legacy
-#%defattr(-,root,root,-)
-
-
 
