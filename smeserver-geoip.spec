@@ -1,6 +1,6 @@
 %define name smeserver-geoip
 %define version 1.2
-%define release 22
+%define release 23
 
 Summary: SME Server geoip plugin
 Name: %{name}
@@ -35,6 +35,9 @@ CHANGE THE CONFIG DB: config setprop qpsmtpd BadCountries <countrycode> (i.e. co
 SIGNAL EVENT: signal-event email-update
 
 %changelog
+* Wed Feb 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.2-23.sme
+- Fix tags
+
 * Wed Feb 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.2-22.sme
 - Fix provides typo
 - Add requires v11
