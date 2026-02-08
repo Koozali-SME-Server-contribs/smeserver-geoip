@@ -1,6 +1,6 @@
 %define name smeserver-geoip
 %define version 1.2
-%define release 23
+%define release 24
 
 Summary: SME Server geoip plugin
 Name: %{name}
@@ -15,7 +15,7 @@ Requires: perl-GeoIP2
 Requires: libmaxminddb >= 1.1.1
 Requires: libmaxminddb-devel >= 1.1.1
 Requires: geoipupdate
-Requires: geolite2-countryll
+Requires: geolite2-country
 
 Requires: geolite2-city
 Requires: e-smith-base, e-smith-release >= 11
@@ -35,6 +35,9 @@ CHANGE THE CONFIG DB: config setprop qpsmtpd BadCountries <countrycode> (i.e. co
 SIGNAL EVENT: signal-event email-update
 
 %changelog
+* Sun Feb 08 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.2-24.sme
+- fix Requires typo
+
 * Wed Feb 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.2-23.sme
 - Fix tags
 
