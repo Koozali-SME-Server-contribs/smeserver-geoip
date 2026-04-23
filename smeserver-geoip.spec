@@ -1,6 +1,6 @@
 %define name smeserver-geoip
 %define version 1.2
-%define release 24
+%define release 25
 
 Summary: SME Server geoip plugin
 Name: %{name}
@@ -12,8 +12,8 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 Requires: perl-GeoIP2
-Requires: libmaxminddb >= 1.1.1
-Requires: libmaxminddb-devel >= 1.1.1
+Requires: libmaxminddb >= 1.2.0
+Requires: libmaxminddb-devel >= 1.2.0
 Requires: geoipupdate
 Requires: geolite2-country
 
@@ -29,12 +29,18 @@ Provides: smeserver-geoip-legacy = %{version}-%{release}
 BuildRequires: smeserver-devtools >= 1.13.1-03
 
 %description
-The GEOIP plugin lets us know which country our mail server is receiving mail from. If we're receiving too much spam from a particular country, this will help track it down and then use that info to reject connections from that country. This ends up taking the load off our servers.
+The GEOIP plugin lets us know which country our mail server is receiving mail from.
+If we're receiving too much spam from a particular country, this will help track it down
+and then use that info to reject connections from that country. This ends up taking the load off our servers.
 
 CHANGE THE CONFIG DB: config setprop qpsmtpd BadCountries <countrycode> (i.e. config setprop qpsmtpd BadCountries BR)
 SIGNAL EVENT: signal-event email-update
 
 %changelog
+* Thu Apr 23 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.2-25.sme
+- Add ASN DBs [SME: 13513]
+- Add geoasn.pl lookup script
+
 * Sun Feb 08 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.2-24.sme
 - fix Requires typo
 

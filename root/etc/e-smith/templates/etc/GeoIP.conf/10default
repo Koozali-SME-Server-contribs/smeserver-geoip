@@ -1,12 +1,7 @@
 # The following AccountID and LicenseKey are required placeholders.
-# For geoipupdate versions earlier than 2.5.0, use UserId here instead of AccountID.
-#AccountID 0
 AccountID { $geoip{AccountID} ||'0' }
 LicenseKey { $geoip{LicenseKey} ||'000000000000'}
 
-# Include one or more of the following edition IDs:
-# * GeoLite2-City - GeoLite 2 City
-# * GeoLite2-Country - GeoLite2 Country
-# For geoipupdate versions earlier than 2.5.0, use ProductIds here instead of EditionIDs.
-EditionIDs GeoLite2-City GeoLite2-Country
-#ProductIds GeoLite2-City GeoLite2-Country
+# `EditionIDs` is from your MaxMind account.
+EditionIDs GeoLite2-ASN GeoLite2-City GeoLite2-Country
+
